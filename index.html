@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>health.tech | Brazil 2027 — Partnership Proposal</title>
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#150A33;
+    --navy-800:#1E0F45;
+    --navy-700:#2B1860;
+    --violet:#4A2080;
+    --magenta:#E0117E;
+    --magenta-bright:#FF3DA3;
+    --cream:#F3EBDB;
+    --cream-soft:#FAF5EA;
+    --cream-pure:#FFFCF6;
+    --ink:#190D3C;
+    --ink-soft:#4A3D6B;
+    --brand-grad:linear-gradient(152deg,#150A33 0%,#371462 36%,#9C146C 74%,#E0117E 100%);
+    --display:"Bricolage Grotesque",sans-serif;
+    --body:"Hanken Grotesk",sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{
+    scroll-behavior:smooth;
+    scroll-snap-type:y proximity;
+    scrollbar-width:none;
+  }
+  body{
+    font-family:var(--body);
+    background:var(--navy-900);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::-webkit-scrollbar{width:0;height:0;}
+
+  /* ---------- panels ---------- */
+  .panel{
+    min-height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding:108px 7vw;
+    overflow:hidden;
+  }
+  .wrap{width:100%;max-width:1180px;margin:0 auto;position:relative;z-index:2;}
+
+  .light{background:var(--cream);color:var(--ink);}
+  .light.soft{background:var(--cream-soft);}
+  .dark{background:var(--navy-900);color:var(--cream);}
+  .grad{background:var(--brand-grad);color:var(--cream);}
+
+  /* ---------- typography ---------- */
+  .kicker{
+    display:flex;align-items:center;gap:14px;
+    font-family:var(--body);
+    font-size:.78rem;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;
+    margin-bottom:32px;
+  }
+  .kicker .num{
+    font-family:var(--display);font-weight:700;
+    font-size:.95rem;letter-spacing:0;
+    color:var(--magenta);
+  }
+  .kicker .line{flex:0 0 46px;height:1.5px;background:currentColor;opacity:.35;}
+  .dark .kicker,.grad .kicker{color:var(--cream);}
+
+  h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.022em;line-height:1.03;}
+  h1{font-size:clamp(2.8rem,6.2vw,6rem);font-weight:800;}
+  h2{font-size:clamp(2.2rem,4.3vw,4.2rem);}
+  .dot{color:var(--magenta);}
+
+  .lead{
+    font-size:clamp(1.04rem,1.4vw,1.4rem);
+    line-height:1.5;font-weight:400;
+    max-width:48ch;color:var(--ink-soft);
+  }
+  .dark .lead,.grad .lead{color:rgba(243,235,219,.74);}
+
+  /* ---------- ghost section number ---------- */
+  .ghost{
+    position:absolute;
+    font-family:var(--display);font-weight:800;
+    font-size:32vw;line-height:.7;
+    right:-2vw;bottom:-7vw;
+    color:currentColor;opacity:.045;
+    pointer-events:none;z-index:1;
+    letter-spacing:-.04em;
+  }
+
+  /* ---------- decorative marks ---------- */
+  .deco{position:absolute;z-index:1;pointer-events:none;}
+  .ring{border:1.5px solid currentColor;border-radius:50%;opacity:.15;}
+  .hatch{
+    background-image:repeating-linear-gradient(-45deg,currentColor 0 1.4px,transparent 1.4px 11px);
+    opacity:.12;
+  }
+
+  /* ---------- reveal animation (fails safe: visible without JS) ---------- */
+  .reveal{opacity:1;transform:none;}
+  .js .reveal{
+    opacity:0;transform:translateY(26px);
+    transition:opacity .7s cubic-bezier(.16,.8,.3,1),transform .7s cubic-bezier(.16,.8,.3,1);
+    transition-delay:calc(var(--i,0)*80ms);
+  }
+  .js .panel.in .reveal{opacity:1;transform:none;}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 7vw;
+    transition:background .4s ease,backdrop-filter .4s ease,padding .4s ease;
+  }
+  header.solid{
+    background:rgba(21,10,51,.85);
+    backdrop-filter:blur(14px);
+    padding:14px 7vw;
+  }
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand svg{width:30px;height:30px;display:block;}
+  .brand .wm{
+    font-family:var(--display);font-weight:700;font-size:1.04rem;
+    color:var(--cream);letter-spacing:-.01em;
+  }
+  .brand .wm .bar{color:rgba(243,235,219,.4);margin:0 5px;font-weight:400;}
+  .brand .wm .yr{color:var(--magenta-bright);font-weight:700;}
+  .counter{
+    font-family:var(--display);font-weight:600;
+    font-size:.9rem;color:rgba(243,235,219,.6);
+    letter-spacing:.04em;
+  }
+  .counter b{color:var(--cream);font-weight:700;}
+
+  /* ---------- side nav dots ---------- */
+  .dots{
+    position:fixed;right:26px;top:50%;transform:translateY(-50%);
+    z-index:60;display:flex;flex-direction:column;gap:13px;
+  }
+  .dots button{
+    --c:rgba(243,235,219,.32);
+    width:10px;height:10px;border-radius:50%;
+    border:none;background:transparent;cursor:pointer;
+    position:relative;padding:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .dots button::after{
+    content:"";width:9px;height:9px;border-radius:50%;
+    background:var(--c);transition:all .35s ease;
+  }
+  .dots button:hover::after{background:var(--cream);transform:scale(1.25);}
+  .dots button.active::after{
+    background:var(--magenta-bright);
+    transform:scale(1.5);
+    box-shadow:0 0 0 4px rgba(224,17,126,.18);
+  }
+  .dots button .tip{
+    position:absolute;right:24px;top:50%;transform:translateY(-50%) translateX(6px);
+    background:var(--navy-800);color:var(--cream);
+    font-size:.7rem;font-weight:600;letter-spacing:.04em;
+    padding:6px 11px;border-radius:7px;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:all .25s ease;
+    border:1px solid rgba(243,235,219,.14);
+  }
+  .dots button:hover .tip{opacity:1;transform:translateY(-50%) translateX(0);}
+  .dots.on-light button{--c:rgba(25,13,60,.25);}
+  .dots.on-light button:hover::after{background:var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero .wrap{max-width:1080px;}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid rgba(243,235,219,.28);
+    border-radius:100px;padding:9px 18px;
+    font-size:.73rem;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;margin-bottom:36px;
+  }
+  .hero-badge .pulse{
+    width:7px;height:7px;border-radius:50%;background:var(--magenta-bright);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,61,163,.55);}
+    70%{box-shadow:0 0 0 11px rgba(255,61,163,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,61,163,0);}
+  }
+  .hero h1{margin-bottom:28px;}
+  .hero .lead{font-size:clamp(1.08rem,1.55vw,1.46rem);max-width:52ch;}
+  .hero-foot{
+    display:flex;align-items:center;gap:20px;margin-top:50px;flex-wrap:wrap;
+    font-family:var(--display);font-weight:600;font-size:1.12rem;
+  }
+  .hero-foot .sep{width:34px;height:1.5px;background:rgba(243,235,219,.4);}
+  .hero-foot .by{color:rgba(243,235,219,.62);font-size:.94rem;font-weight:500;font-family:var(--body);}
+  .scroll-hint{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-size:.67rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(243,235,219,.5);z-index:3;
+  }
+  .scroll-hint .arrow{
+    width:1px;height:30px;background:linear-gradient(rgba(243,235,219,.5),transparent);
+    position:relative;
+  }
+  .scroll-hint .arrow::after{
+    content:"";position:absolute;bottom:0;left:50%;
+    width:6px;height:6px;border-right:1px solid rgba(243,235,219,.5);
+    border-bottom:1px solid rgba(243,235,219,.5);
+    transform:translateX(-50%) rotate(45deg);
+    animation:bob 1.8s infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateX(-50%) rotate(45deg) translate(0,0);}
+    50%{transform:translateX(-50%) rotate(45deg) translate(3px,3px);}
+  }
+
+  /* ---------- gap chart ---------- */
+  .gap-chart{margin-top:42px;display:flex;flex-direction:column;gap:2px;}
+  .gap-row{
+    display:grid;grid-template-columns:230px 1fr 118px;
+    align-items:center;gap:22px;
+    padding:13px 0;border-bottom:1px solid rgba(25,13,60,.1);
+  }
+  .gap-row .ev{display:flex;flex-direction:column;gap:2px;}
+  .gap-row .ev b{font-family:var(--display);font-weight:700;font-size:1.02rem;}
+  .gap-row .ev span{font-size:.77rem;color:var(--ink-soft);font-weight:500;}
+  .gap-bar-track{height:14px;background:rgba(25,13,60,.06);border-radius:8px;overflow:hidden;}
+  .gap-bar{
+    height:100%;border-radius:8px;
+    background:linear-gradient(90deg,var(--navy-700),var(--violet));
+    width:var(--w);
+  }
+  .js .gap-bar{width:0;transition:width 1.1s cubic-bezier(.16,.8,.3,1);transition-delay:.3s;}
+  .js .panel.in .gap-bar{width:var(--w);}
+  .gap-row .val{
+    font-family:var(--display);font-weight:700;font-size:1.16rem;text-align:right;
+  }
+  .gap-row.void{
+    background:rgba(224,17,126,.05);
+    border-bottom:1px solid rgba(224,17,126,.25);
+    border-radius:10px;padding:16px;margin-top:8px;
+  }
+  .gap-row.void .ev b{color:var(--magenta);}
+  .gap-row.void .val{color:var(--magenta);font-size:1.45rem;}
+  .gap-bar-track.empty{
+    background:transparent;
+    border:1.5px dashed rgba(224,17,126,.45);
+  }
+  .gap-note{
+    margin-top:24px;max-width:64ch;
+    font-size:1rem;line-height:1.55;color:var(--ink-soft);
+  }
+  .gap-note em{color:var(--magenta);font-style:normal;font-weight:600;}
+
+  /* ---------- big stat (prize) ---------- */
+  .prize-grid{
+    display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;
+    margin-top:26px;
+  }
+  .megafig{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(4.4rem,10.5vw,9rem);line-height:.86;
+    letter-spacing:-.04em;
+    background:linear-gradient(135deg,var(--cream) 32%,var(--magenta-bright));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .megafig-cap{
+    font-size:1.04rem;color:rgba(243,235,219,.72);
+    margin-top:14px;max-width:32ch;line-height:1.46;
+  }
+  .megafig-cap strong{color:var(--magenta-bright);font-weight:700;}
+  .prize-side{display:flex;flex-direction:column;gap:24px;}
+  .prize-item{border-left:2px solid var(--magenta);padding-left:20px;}
+  .prize-item .pn{
+    font-family:var(--display);font-weight:800;font-size:2.2rem;
+    color:var(--cream);line-height:1;
+  }
+  .prize-item .pl{font-size:.9rem;color:rgba(243,235,219,.65);margin-top:6px;line-height:1.4;}
+
+  /* ---------- stat grid (brazil) ---------- */
+  .stat-grid{
+    margin-top:42px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:rgba(25,13,60,.1);
+    border:1px solid rgba(25,13,60,.1);border-radius:14px;overflow:hidden;
+  }
+  .stat-cell{
+    background:var(--cream);padding:30px 28px;
+    display:flex;flex-direction:column;gap:8px;
+    transition:background .3s ease;
+  }
+  .stat-cell:hover{background:var(--cream-pure);}
+  .stat-cell .sv{
+    font-family:var(--display);font-weight:800;
+    font-size:2.4rem;line-height:1;color:var(--ink);
+  }
+  .stat-cell .sv em{color:var(--magenta);font-style:normal;}
+  .stat-cell .sl{font-size:.91rem;color:var(--ink-soft);line-height:1.42;font-weight:500;}
+
+  /* ---------- vectors ---------- */
+  .vec-grid{
+    margin-top:42px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+  }
+  .vec-card{
+    border:1px solid rgba(243,235,219,.14);
+    border-radius:16px;padding:28px 30px 30px;
+    background:rgba(243,235,219,.03);
+    transition:transform .4s cubic-bezier(.16,.8,.3,1),border-color .4s,background .4s;
+  }
+  .vec-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(224,17,126,.5);
+    background:rgba(224,17,126,.05);
+  }
+  .vec-card .vnum{
+    font-family:var(--display);font-weight:800;font-size:.92rem;
+    color:var(--magenta-bright);letter-spacing:.05em;margin-bottom:16px;
+  }
+  .vec-card h3{font-size:1.45rem;margin-bottom:9px;color:var(--cream);}
+  .vec-card p{font-size:.95rem;color:rgba(243,235,219,.66);line-height:1.5;}
+
+  /* ---------- brasilia ---------- */
+  .bra-head{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:end;}
+  .bra-assets{
+    margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  .asset{
+    background:var(--cream-pure);border:1px solid rgba(25,13,60,.1);
+    border-radius:13px;padding:22px;
+    display:flex;flex-direction:column;gap:6px;
+    transition:transform .35s ease,box-shadow .35s ease;
+  }
+  .asset:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(25,13,60,.4);}
+  .asset .ai{
+    width:38px;height:38px;border-radius:10px;
+    background:var(--brand-grad);margin-bottom:8px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .asset .ai svg{width:19px;height:19px;color:var(--cream);}
+  .asset b{font-family:var(--display);font-weight:700;font-size:1.02rem;color:var(--ink);}
+  .asset span{font-size:.85rem;color:var(--ink-soft);line-height:1.42;}
+
+  /* ---------- photo placeholder ---------- */
+  .photo-ph{
+    border:1.5px dashed rgba(25,13,60,.35);
+    border-radius:16px;
+    background:repeating-linear-gradient(-45deg,rgba(25,13,60,.025) 0 12px,transparent 12px 24px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:9px;padding:30px;
+  }
+  .photo-ph.on-dark{
+    border-color:rgba(243,235,219,.32);color:var(--cream);
+    background:repeating-linear-gradient(-45deg,rgba(243,235,219,.03) 0 12px,transparent 12px 24px);
+  }
+  .photo-ph .pic{
+    width:48px;height:48px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(224,17,126,.1);
+  }
+  .photo-ph .pic svg{width:26px;height:26px;color:var(--magenta);}
+  .photo-ph .pl-lab{
+    font-family:var(--display);font-weight:700;font-size:.98rem;letter-spacing:.01em;
+  }
+  .photo-ph .pl-sub{font-size:.81rem;opacity:.62;max-width:34ch;line-height:1.45;}
+  .ph-tag{
+    font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--magenta);
+    border:1px solid var(--magenta);border-radius:5px;
+    padding:3px 9px;
+  }
+
+  /* ---------- who (leadership) ---------- */
+  .who-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center;margin-top:30px;}
+  .cred-list{display:flex;flex-direction:column;gap:2px;}
+  .cred{
+    display:flex;gap:18px;align-items:flex-start;
+    padding:17px 0;border-bottom:1px solid rgba(243,235,219,.12);
+  }
+  .cred:last-child{border-bottom:none;}
+  .cred .cm{
+    font-family:var(--display);font-weight:800;color:var(--magenta-bright);
+    font-size:1.02rem;flex:0 0 64px;line-height:1.3;
+  }
+  .cred .ct b{font-family:var(--display);font-weight:700;font-size:1.08rem;display:block;margin-bottom:3px;color:var(--cream);}
+  .cred .ct span{font-size:.89rem;color:rgba(243,235,219,.62);line-height:1.45;}
+
+  /* ---------- partnership equation ---------- */
+  .equation{
+    display:flex;align-items:center;justify-content:center;gap:24px;
+    margin:34px 0 40px;flex-wrap:wrap;
+  }
+  .eq-term{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(1.25rem,2.3vw,2.2rem);
+    color:var(--ink);
+  }
+  .eq-term.result{color:var(--magenta);}
+  .eq-op{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(1.6rem,2.9vw,2.7rem);
+    color:var(--magenta);
+  }
+  .deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .deal-col{
+    border-radius:16px;padding:30px 32px;
+    border:1px solid rgba(25,13,60,.12);
+  }
+  .deal-col.a{background:var(--brand-grad);color:var(--cream);border:none;}
+  .deal-col.b{background:var(--cream-pure);}
+  .deal-col .dh{
+    font-family:var(--display);font-weight:700;font-size:1.14rem;
+    margin-bottom:16px;
+  }
+  .deal-col.a .dh{color:var(--cream);}
+  .deal-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .deal-col li{
+    font-size:.96rem;line-height:1.4;padding-left:22px;position:relative;font-weight:500;
+  }
+  .deal-col li::before{
+    content:"";position:absolute;left:0;top:7px;
+    width:9px;height:9px;border-radius:50%;
+  }
+  .deal-col.a li{color:rgba(243,235,219,.86);}
+  .deal-col.a li::before{background:var(--magenta-bright);}
+  .deal-col.b li{color:var(--ink-soft);}
+  .deal-col.b li::before{background:var(--magenta);}
+  .deal-banner{
+    margin-top:16px;border-radius:14px;
+    background:var(--ink);color:var(--cream);
+    padding:24px 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  }
+  .deal-banner b{font-family:var(--display);font-weight:700;font-size:1.28rem;}
+  .deal-banner b em{color:var(--magenta-bright);font-style:normal;}
+  .deal-banner span{font-size:.91rem;color:rgba(243,235,219,.66);max-width:36ch;line-height:1.45;}
+
+  /* ---------- timeline ---------- */
+  .tl{
+    margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    position:relative;
+  }
+  .tl::before{
+    content:"";position:absolute;top:13px;left:9%;right:9%;height:2px;
+    background:linear-gradient(90deg,var(--violet),var(--magenta));
+    opacity:.5;
+  }
+  .tl-node{padding:0 26px;position:relative;}
+  .tl-node:first-child{padding-left:0;}
+  .tl-node:last-child{padding-right:0;}
+  .tl-node .dotmk{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--navy-900);border:2px solid var(--magenta);
+    display:flex;align-items:center;justify-content:center;margin-bottom:22px;
+    position:relative;z-index:2;
+  }
+  .tl-node .dotmk i{width:9px;height:9px;border-radius:50%;background:var(--magenta-bright);}
+  .tl-node.live .dotmk{background:var(--magenta);box-shadow:0 0 0 6px rgba(224,17,126,.16);}
+  .tl-node .when{
+    font-family:var(--display);font-weight:800;font-size:1rem;
+    color:var(--magenta-bright);letter-spacing:.03em;margin-bottom:8px;
+  }
+  .tl-node h3{font-size:1.36rem;color:var(--cream);margin-bottom:9px;}
+  .tl-node p{font-size:.92rem;color:rgba(243,235,219,.64);line-height:1.5;}
+  .tl-node .metrics{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tl-node .metrics span{
+    font-size:.75rem;font-weight:700;
+    border:1px solid rgba(243,235,219,.2);border-radius:6px;
+    padding:5px 10px;color:var(--cream);
+  }
+
+  /* ---------- ask / close ---------- */
+  .ask .wrap{max-width:1000px;text-align:center;}
+  .ask h2{margin-bottom:22px;}
+  .ask .lead{margin:0 auto 46px;text-align:center;}
+  .ask-list{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:50px;
+    text-align:left;
+  }
+  .ask-card{
+    border:1px solid rgba(243,235,219,.16);border-radius:15px;
+    padding:26px;background:rgba(243,235,219,.04);
+  }
+  .ask-card .qn{
+    font-family:var(--display);font-weight:800;color:var(--magenta-bright);
+    font-size:1rem;margin-bottom:12px;
+  }
+  .ask-card p{font-size:.97rem;line-height:1.5;color:rgba(243,235,219,.84);font-weight:500;}
+  .ask-sign{display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .ask-sign .eq-final{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(1.4rem,2.9vw,2.2rem);color:var(--cream);
+  }
+  .ask-sign .eq-final .op{color:var(--magenta-bright);}
+  .ask-sign .who{font-size:.91rem;color:rgba(243,235,219,.6);letter-spacing:.03em;}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1080px){
+    .prize-grid,.who-grid,.bra-head{grid-template-columns:1fr;gap:34px;}
+    .stat-grid,.bra-assets,.tl,.ask-list{grid-template-columns:repeat(2,1fr);}
+    .vec-grid,.deal-grid{grid-template-columns:1fr;}
+    .tl::before{display:none;}
+    .gap-row{grid-template-columns:150px 1fr 84px;gap:12px;}
+  }
+  @media(max-width:680px){
+    .panel{padding:104px 8vw;}
+    .stat-grid,.bra-assets,.tl,.ask-list{grid-template-columns:1fr;}
+    .dots{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="hdr">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M20 34.5C20 34.5 5.5 25.8 5.5 15.6C5.5 10.4 9.6 6.5 14.6 6.5C17.6 6.5 20 8.6 20 11.4C20 8.6 22.4 6.5 25.4 6.5C30.4 6.5 34.5 10.4 34.5 15.6C34.5 25.8 20 34.5 20 34.5Z" fill="#1E0F45"/>
+      <path d="M20 34.5C20 34.5 5.5 25.8 5.5 15.6C5.5 10.4 9.6 6.5 14.6 6.5C17.6 6.5 20 8.6 20 11.4V34.5Z" fill="#E0117E"/>
+    </svg>
+    <span class="wm">health<span class="dot">.</span>tech<span class="bar">|</span>Brazil<span class="yr">&nbsp;2027</span></span>
+  </div>
+  <div class="counter"><b id="cNow">01</b> / 10</div>
+</header>
+
+<!-- ================= SIDE NAV ================= -->
+<nav class="dots" id="dots" aria-label="Section navigation"></nav>
+
+<main id="main">
+
+  <!-- ===== 01 — HERO ===== -->
+  <section class="panel grad hero" data-name="Opening">
+    <div class="deco ring" style="width:520px;height:520px;top:-180px;right:-150px;color:#F3EBDB;"></div>
+    <div class="deco ring" style="width:200px;height:200px;bottom:60px;right:24%;color:#F3EBDB;"></div>
+    <div class="deco hatch" style="width:240px;height:240px;bottom:-40px;right:8%;color:#F3EBDB;"></div>
+    <div class="wrap">
+      <span class="hero-badge reveal" style="--i:0"><span class="pulse"></span>Partnership Proposal &nbsp;·&nbsp; Confidential</span>
+      <h1 class="reveal" style="--i:1">The last great frontier<br>in health tech<span class="dot">.</span></h1>
+      <p class="lead reveal" style="--i:2">Bringing the health.tech global summit to Latin America — anchored in Brazil, hosted in Brasília, opened in 2027.</p>
+      <div class="hero-foot reveal" style="--i:3">
+        <span>health<span class="dot">.</span>tech | Brazil 2027</span>
+        <span class="sep"></span>
+        <span class="by">Presented by Science Play &nbsp;·&nbsp; Brunno Falcão</span>
+      </div>
+    </div>
+    <div class="scroll-hint reveal" style="--i:4">
+      <span>Scroll or press &nbsp;↓</span>
+      <span class="arrow"></span>
+    </div>
+  </section>
+
+  <!-- ===== 02 — THE GAP ===== -->
+  <section class="panel light" data-name="The Gap">
+    <div class="ghost">02</div>
+    <div class="wrap">
+      <span class="kicker reveal" style="--i:0"><span class="num">02</span><span class="line"></span>The white space</span>
+      <h2 class="reveal" style="--i:1">Every region has its summit.<br>One doesn't<span class="dot">.</span></h2>
+      <p class="lead reveal" style="--i:2">The world's flagship health-tech events anchor every major market — except the one with 660&nbsp;million people and no global franchise on the ground.</p>
+
+      <div class="gap-chart">
+        <div class="gap-row reveal" style="--i:3">
+          <div class="ev"><b>Arab Health / WHX</b><span>Dubai · Middle East</span></div>
+          <div class="gap-bar-track"><div class="gap-bar" style="--w:100%"></div></div>
+          <div class="val">100k+</div>
+        </div>
+        <div class="gap-row reveal" style="--i:3">
+          <div class="ev"><b>MEDICA</b><span>Düsseldorf · Europe</span></div>
+          <div class="gap-bar-track"><div class="gap-bar" style="--w:84%"></div></div>
+          <div class="val">~80k</div>
+        </div>
+        <div class="gap-row reveal" style="--i:4">
+          <div class="ev"><b>HIMSS Global</b><span>United States</span></div>
+          <div class="gap-bar-track"><div class="gap-bar" style="--w:44%"></div></div>
+          <div class="val">~28k</div>
+        </div>
+        <div class="gap-row reveal" style="--i:4">
+          <div class="ev"><b>HLTH</b><span>Las Vegas · United States</span></div>
+          <div class="gap-bar-track"><div class="gap-bar" style="--w:27%"></div></div>
+          <div class="val">~12k</div>
+        </div>
+        <div class="gap-row reveal" style="--i:5">
+          <div class="ev"><b>health.tech global summit</b><span>Basel · Europe</span></div>
+          <div class="gap-bar-track"><div class="gap-bar" style="--w:18%"></div></div>
+          <div class="val">~6k</div>
+        </div>
+        <div class="gap-row void reveal" style="--i:6">
+          <div class="ev"><b>Latin America</b><span>No dedicated global edition</span></div>
+          <div class="gap-bar-track empty"></div>
+          <div class="val">ZERO</div>
+        </div>
+      </div>
+      <p class="gap-note reveal" style="--i:7">
+        HLTH has only tested an <em>"inaugural" Latin America track</em> inside its Las Vegas event. The demand is already recognised — the first-mover seat is still empty.</p>
+    </div>
+  </section>
+
+  <!-- ===== 03 — THE PRIZE ===== -->
+  <section class="panel dark" data-name="The Prize">
+    <div class="deco ring" style="width:440px;height:440px;top:-160px;left:-160px;color:#F3EBDB;"></div>
+    <div class="deco hatch" style="width:200px;height:340px;top:0;right:0;color:#F3EBDB;"></div>
+    <div class="ghost" style="color:#F3EBDB;">03</div>
+    <div class="wrap">
+      <span class="kicker reveal" style="--i:0"><span class="num">03</span><span class="line"></span>The prize · Latin America</span>
+      <h2 class="reveal" style="--i:1">The fastest-growing health<br>market on earth<span class="dot">.</span></h2>
+      <div class="prize-grid">
+        <div class="reveal" style="--i:2">
+          <div class="megafig">US$66B</div>
+          <p class="megafig-cap">Latin America's digital-health market by 2033 — up from US$12.8B today, a <strong>20% CAGR</strong>, the steepest curve of any emerging region.</p>
+        </div>
+        <div class="prize-side">
+          <div class="prize-item reveal" style="--i:3">
+            <div class="pn">US$98B</div>
+            <div class="pl">Regional pharmaceutical market (2025)</div>
+          </div>
+          <div class="prize-item reveal" style="--i:4">
+            <div class="pn">660M</div>
+            <div class="pl">People across roughly 20 countries</div>
+          </div>
+          <div class="prize-item reveal" style="--i:5">
+            <div class="pn">US$64B</div>
+            <div class="pl">Healthcare-IT market projected by 2033</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 — WHY BRAZIL ===== -->
+  <section class="panel light soft" data-name="Why Brazil">
+    <div class="ghost">04</div>
+    <div class="wrap">
+      <span class="kicker reveal" style="--i:0"><span class="num">04</span><span class="line"></span>The anchor market</span>
+      <h2 class="reveal" style="--i:1">Brazil is the gateway<span class="dot">.</span></h2>
+      <p class="lead reveal" style="--i:2">Hosting in Brazil isn't choosing a country — it's anchoring at the centre of gravity of the entire region.</p>
+
+      <div class="stat-grid">
+        <div class="stat-cell reveal" style="--i:3">
+          <div class="sv"><em>9th</em></div>
+          <div class="sl">Largest pharmaceutical market in the world</div>
+        </div>
+        <div class="stat-cell reveal" style="--i:3">
+          <div class="sv"><em>64.8%</em></div>
+          <div class="sl">Of Latin America's funded healthtechs are Brazilian</div>
+        </div>
+        <div class="stat-cell reveal" style="--i:4">
+          <div class="sv">53M</div>
+          <div class="sl">Private health-plan members — plus the SUS, the world's largest public system</div>
+        </div>
+        <div class="stat-cell reveal" style="--i:4">
+          <div class="sv">US$22B</div>
+          <div class="sl">National digital-health market projected by 2030 · 23% CAGR</div>
+        </div>
+        <div class="stat-cell reveal" style="--i:5">
+          <div class="sv">5.3M</div>
+          <div class="sl">Registered health professionals — the region's largest workforce</div>
+        </div>
+        <div class="stat-cell reveal" style="--i:5">
+          <div class="sv">US$161B</div>
+          <div class="sl">Total annual health expenditure</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 — THE 4 VECTORS ===== -->
+  <section class="panel dark" data-name="The Future">
+    <div class="deco ring" style="width:380px;height:380px;bottom:-150px;right:-120px;color:#F3EBDB;"></div>
+    <div class="deco hatch" style="width:220px;height:220px;top:40px;left:-40px;color:#F3EBDB;"></div>
+    <div class="ghost" style="color:#F3EBDB;">05</div>
+    <div class="wrap">
+      <span class="kicker reveal" style="--i:0"><span class="num">05</span><span class="line"></span>Why this is the right decade</span>
+      <h2 class="reveal" style="--i:1">This isn't a snapshot.<br>It's a curve<span class="dot">.</span></h2>
+      <p class="lead reveal" style="--i:2">Four structural forces are compounding at once — and they all converge exactly where health.tech operates.</p>
+
+      <div class="vec-grid">
+        <div class="vec-card reveal" style="--i:3">
+          <div class="vnum">01</div>
+          <h3>The new generation</h3>
+          <p>1.5&nbsp;million+ students currently in health-related degrees — a renewable, digital-native audience that will define the next 30 years of care.</p>
+        </div>
+        <div class="vec-card reveal" style="--i:4">
+          <div class="vnum">02</div>
+          <h3>Specialised capital</h3>
+          <p>DNA Capital's new R$500M health fund — anchored by J&amp;J Impact Ventures, BNDES and BTG. The BNDES-backed FIP Saúde adds institutional depth.</p>
+        </div>
+        <div class="vec-card reveal" style="--i:5">
+          <div class="vnum">03</div>
+          <h3>The longevity wave</h3>
+          <p>Brazil's 60+ population climbs from 34M to 75M — a silver economy already worth R$2&nbsp;trillion a year, and accelerating.</p>
+        </div>
+        <div class="vec-card reveal" style="--i:6">
+          <div class="vnum">04</div>
+          <h3>AI at the core</h3>
+          <p>Applied AI is now the dominant investment thesis in health — and it needs regulators, capital and talent in one room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 — WHY BRASÍLIA ===== -->
+  <section class="panel light" data-name="Why Brasília">
+    <div class="ghost">06</div>
+    <div class="wrap">
+      <div class="bra-head">
+        <div>
+          <span class="kicker reveal" style="--i:0"><span class="num">06</span><span class="line"></span>The host city</span>
+          <h2 class="reveal" style="--i:1">Brasília is the<br>Basel of Latin America<span class="dot">.</span></h2>
+        </div>
+        <p class="lead reveal" style="--i:2">You chose Basel for its concentration of regulators and industry. Brasília mirrors exactly that — in one city.</p>
+      </div>
+
+      <div class="bra-assets">
+        <div class="asset reveal" style="--i:3">
+          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9.5m14 11.5V9.5M12 3 4 7.5V9.5h16V7.5L12 3ZM9 13v4m6-4v4"/></svg></div>
+          <b>Regulatory capital</b>
+          <span>Headquarters of ANVISA, the Ministry of Health, CONITEC and CMED</span>
+        </div>
+        <div class="asset reveal" style="--i:3">
+          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M7 21v-5m5 5V11m5 10V6"/></svg></div>
+          <b>Highest GDP per capita</b>
+          <span>The wealthiest market in Brazil — 2.4× the national average</span>
+        </div>
+        <div class="asset reveal" style="--i:4">
+          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9.5 21v-4.5h5V21M9 11h.5m5 0h.5"/></svg></div>
+          <b>CICB convention centre</b>
+          <span>87,000&nbsp;m² · 10,000+ capacity · 100% renewable energy</span>
+        </div>
+        <div class="asset reveal" style="--i:4">
+          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5 3 11l5.5 2.5L11 19l3-6 7.5-9.5ZM8.5 13.5 11 19"/></svg></div>
+          <b>3rd-busiest airport</b>
+          <span>~14.8M passengers · direct routes to Europe &amp; the Americas</span>
+        </div>
+        <div class="asset reveal" style="--i:5">
+          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="19" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg></div>
+          <b>Pharma corridor</b>
+          <span>60&nbsp;km from Anápolis — Brazil's 2nd-largest pharmachemical hub</span>
+        </div>
+        <div class="asset reveal" style="--i:5">
+          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 8.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8.5 1.8C20.5 15 12 20.5 12 20.5Z"/><path d="M12 7.5v5M9.5 10h5"/></svg></div>
+          <b>Highest physician density</b>
+          <span>More doctors per capita than any other Brazilian capital</span>
+        </div>
+      </div>
+
+      <div class="photo-ph reveal" style="--i:6;margin-top:16px;color:var(--ink);">
+        <span class="ph-tag">Add photo</span>
+        <div class="pl-lab">Brasília &nbsp;·&nbsp; CICB convention centre</div>
+        <div class="pl-sub">Suggested: a wide Brasília skyline shot, or an interior of the CICB main hall. Landscape, high resolution.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 — WHO'S LEADING ===== -->
+  <section class="panel dark" data-name="The Operator">
+    <div class="deco hatch" style="width:260px;height:260px;bottom:-50px;left:-60px;color:#F3EBDB;"></div>
+    <div class="ghost" style="color:#F3EBDB;">07</div>
+    <div class="wrap">
+      <span class="kicker reveal" style="--i:0"><span class="num">07</span><span class="line"></span>The operator</span>
+      <h2 class="reveal" style="--i:1">An operator who has<br>done this before<span class="dot">.</span></h2>
+      <div class="who-grid">
+        <div class="photo-ph on-dark reveal" style="--i:2;min-height:380px;">
+          <span class="ph-tag">Add photo</span>
+          <div class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.9"/><path d="m21 16.5-5-5L5 21"/></svg></div>
+          <div class="pl-lab">Brunno Falcão</div>
+          <div class="pl-sub">Suggested: a professional portrait, or a photo of you at the health.tech Basel 2026 summit. Portrait orientation.</div>
+        </div>
+        <div>
+          <div class="cred-list">
+            <div class="cred reveal" style="--i:3">
+              <span class="cm">13 yrs</span>
+              <div class="ct"><b>Built &amp; scaled the Arnold Conference</b><span>A global franchise brought into Brazil and grown year over year — without diluting the parent brand.</span></div>
+            </div>
+            <div class="cred reveal" style="--i:4">
+              <span class="cm">25 yrs</span>
+              <div class="ct"><b>Health-professional education</b><span>A quarter-century building authority, audience and live events across Brazilian healthcare.</span></div>
+            </div>
+            <div class="cred reveal" style="--i:5">
+              <span class="cm">200k+</span>
+              <div class="ct"><b>The Science Play community</b><span>A platform that reaches more than 200,000 health professionals nationwide.</span></div>
+            </div>
+            <div class="cred reveal" style="--i:6">
+              <span class="cm">Reach</span>
+              <div class="ct"><b>Institutional &amp; industry access</b><span>Direct lines to ANVISA, the Ministry of Health and pharma leadership. Columnist for Forbes Portugal &amp; Medicina S/A.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 08 — PARTNERSHIP MODEL ===== -->
+  <section class="panel light soft" data-name="The Model">
+    <div class="ghost">08</div>
+    <div class="wrap">
+      <span class="kicker reveal" style="--i:0"><span class="num">08</span><span class="line"></span>The partnership</span>
+      <h2 class="reveal" style="--i:1">Zero capex. Shared upside.<br>Aligned from day one<span class="dot">.</span></h2>
+
+      <div class="equation reveal" style="--i:2">
+        <span class="eq-term">health.tech</span>
+        <span class="eq-op">+</span>
+        <span class="eq-term">Science Play</span>
+        <span class="eq-op">=</span>
+        <span class="eq-term result">health.tech | Brazil</span>
+      </div>
+
+      <div class="deal-grid">
+        <div class="deal-col a reveal" style="--i:3">
+          <div class="dh">health.tech brings</div>
+          <ul>
+            <li>The global brand &amp; operational playbook</li>
+            <li>The global speaker &amp; sponsor network</li>
+            <li>Integration into the worldwide calendar</li>
+            <li>Curation standards &amp; brand governance</li>
+          </ul>
+        </div>
+        <div class="deal-col b reveal" style="--i:4">
+          <div class="dh">Science Play brings</div>
+          <ul>
+            <li>100% of the operating capital</li>
+            <li>Full local execution &amp; production</li>
+            <li>Regulatory &amp; market access in Brazil</li>
+            <li>Local sponsor development</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="deal-banner reveal" style="--i:5">
+        <b>Zero capex. <em>Zero balance-sheet risk</em> for health.tech.</b>
+        <span>Revenue-share on global sponsors. Local sponsors stay 100% with Science Play.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 09 — TIMELINE ===== -->
+  <section class="panel dark" data-name="Timeline">
+    <div class="deco ring" style="width:420px;height:420px;top:-170px;right:-150px;color:#F3EBDB;"></div>
+    <div class="ghost" style="color:#F3EBDB;">09</div>
+    <div class="wrap">
+      <span class="kicker reveal" style="--i:0"><span class="num">09</span><span class="line"></span>The path</span>
+      <h2 class="reveal" style="--i:1">Announced in Basel.<br>Delivered in Brasília<span class="dot">.</span></h2>
+
+      <div class="tl">
+        <div class="tl-node reveal" style="--i:2">
+          <div class="dotmk"><i></i></div>
+          <div class="when">Q2 – Q4 2026</div>
+          <h3>Stealth build</h3>
+          <p>Venue secured, anchor sponsors signed, curation pipeline and regulatory framework in place.</p>
+        </div>
+        <div class="tl-node reveal" style="--i:3">
+          <div class="dotmk"><i></i></div>
+          <div class="when">March 2027</div>
+          <h3>Public reveal</h3>
+          <p>health.tech | Brazil announced live on stage at the health.tech Basel 2027 summit.</p>
+        </div>
+        <div class="tl-node live reveal" style="--i:4">
+          <div class="dotmk"><i></i></div>
+          <div class="when">Q4 2027</div>
+          <h3>Edition One · Brasília</h3>
+          <p>The first Latin American edition goes live.</p>
+          <div class="metrics">
+            <span>3,500–5,000 attendees</span>
+            <span>25–35 countries</span>
+            <span>80+ exhibitors</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 10 — THE ASK ===== -->
+  <section class="panel grad ask" data-name="The Ask">
+    <div class="deco ring" style="width:560px;height:560px;bottom:-220px;left:-180px;color:#F3EBDB;"></div>
+    <div class="deco hatch" style="width:240px;height:240px;top:30px;right:6%;color:#F3EBDB;"></div>
+    <div class="wrap">
+      <span class="kicker reveal" style="--i:0;justify-content:center;"><span class="num">10</span><span class="line"></span>The next step</span>
+      <h2 class="reveal" style="--i:1">Let's open Latin America<br>— together<span class="dot">.</span></h2>
+      <p class="lead reveal" style="--i:2">Today isn't about closing. It's about alignment — and agreeing the next move.</p>
+
+      <div class="ask-list">
+        <div class="ask-card reveal" style="--i:3">
+          <div class="qn">01</div>
+          <p>How health.tech structures regional partnerships today.</p>
+        </div>
+        <div class="ask-card reveal" style="--i:4">
+          <div class="qn">02</div>
+          <p>What you'd need to see from us to move forward.</p>
+        </div>
+        <div class="ask-card reveal" style="--i:5">
+          <div class="qn">03</div>
+          <p>A date for the next conversation — and who else should be in the room.</p>
+        </div>
+      </div>
+
+      <div class="ask-sign reveal" style="--i:6">
+        <div class="eq-final">health<span class="op">.</span>tech <span class="op">|</span> Brazil <span class="op">2027</span></div>
+        <div class="who">Science Play &nbsp;·&nbsp; Brunno Falcão &nbsp;·&nbsp; Brasília</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const panels  = [...document.querySelectorAll('.panel')];
+  const dotsWrap= document.getElementById('dots');
+  const cNow    = document.getElementById('cNow');
+  const hdr     = document.getElementById('hdr');
+  let current   = 0;
+
+  /* ---- build side-nav dots ---- */
+  panels.forEach(function(p,i){
+    var b = document.createElement('button');
+    b.innerHTML = '<span class="tip">'+p.dataset.name+'</span>';
+    b.setAttribute('aria-label', p.dataset.name);
+    b.addEventListener('click', function(){ goTo(i); });
+    dotsWrap.appendChild(b);
+  });
+  const dotBtns = [].slice.call(dotsWrap.children);
+
+  /* ---- REVEAL: fires the moment a section enters view (height-independent) ---- */
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        revealIO.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.01, rootMargin:'0px 0px -12% 0px'});
+  panels.forEach(function(p){ revealIO.observe(p); });
+
+  /* ---- ACTIVE: section crossing the centre line of the viewport ---- */
+  var activeIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting) setActive(panels.indexOf(e.target));
+    });
+  }, {rootMargin:'-50% 0px -50% 0px', threshold:0});
+  panels.forEach(function(p){ activeIO.observe(p); });
+
+  function setActive(idx){
+    if(idx<0) return;
+    current = idx;
+    dotBtns.forEach(function(d,i){ d.classList.toggle('active', i===idx); });
+    cNow.textContent = String(idx+1).padStart(2,'0');
+    dotsWrap.classList.toggle('on-light', panels[idx].classList.contains('light'));
+    hdr.classList.toggle('solid', idx>0);
+  }
+
+  function goTo(idx){
+    idx = Math.max(0, Math.min(panels.length-1, idx));
+    panels[idx].scrollIntoView({behavior:'smooth'});
+  }
+
+  /* ---- keyboard navigation (for Zoom presenting) ---- */
+  window.addEventListener('keydown', function(e){
+    if(['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key)>-1){
+      e.preventDefault(); goTo(current+1);
+    } else if(['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key)>-1){
+      e.preventDefault(); goTo(current-1);
+    } else if(e.key==='Home'){ e.preventDefault(); goTo(0); }
+    else if(e.key==='End'){ e.preventDefault(); goTo(panels.length-1); }
+  });
+
+  /* ---- guarantee the first panel is visible immediately ---- */
+  panels[0].classList.add('in');
+  setActive(0);
+</script>
+
+</body>
+</html>
