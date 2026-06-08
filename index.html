@@ -363,13 +363,40 @@
   }
   .who-grid .photo{min-height:440px;}
   .bra-photos{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-  .bra-photos .photo{aspect-ratio:16/10;}
+  .bra-photos .photo{aspect-ratio:16/9;}
   .photo-caption{
     margin-top:14px;text-align:center;
     font-size:.87rem;font-weight:500;color:var(--ink-soft);
     line-height:1.5;letter-spacing:.01em;
   }
   .photo-caption b{font-family:var(--display);font-weight:700;color:var(--ink);}
+
+  /* ---------- government banner ---------- */
+  .gov-banner{
+    margin-top:26px;
+    background:var(--ink);color:var(--cream);
+    border-radius:16px;padding:26px 32px;
+    display:flex;align-items:center;gap:24px;
+  }
+  .gov-banner .gov-icon{
+    flex:0 0 auto;width:58px;height:58px;border-radius:13px;
+    background:var(--brand-grad);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .gov-banner .gov-icon svg{width:28px;height:28px;color:var(--cream);}
+  .gov-banner .gov-tag{
+    display:inline-block;
+    font-size:.64rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--magenta-bright);margin-bottom:8px;
+  }
+  .gov-banner h3{font-size:1.3rem;color:var(--cream);margin-bottom:7px;}
+  .gov-banner p{
+    font-size:.93rem;line-height:1.5;color:rgba(243,235,219,.72);max-width:80ch;
+  }
+  .gov-banner p strong{color:var(--cream);font-weight:600;}
+  @media(max-width:680px){
+    .gov-banner{flex-direction:column;align-items:flex-start;gap:16px;}
+  }
 
   /* ---------- who (leadership) ---------- */
   .who-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:stretch;margin-top:30px;}
@@ -537,7 +564,7 @@
     <div class="wrap">
       <span class="hero-badge reveal" style="--i:0"><span class="pulse"></span>Partnership Proposal &nbsp;·&nbsp; Confidential</span>
       <h1 class="reveal" style="--i:1">The last great frontier<br>in health tech<span class="dot">.</span></h1>
-      <p class="lead reveal" style="--i:2">Bringing the health.tech global summit to Latin America — anchored in Brazil, hosted in Brasília, opened in 2027.</p>
+      <p class="lead reveal" style="--i:2">Bringing the health.tech global summit to Latin America — anchored in Brazil, opening in 2027.</p>
       <div class="hero-foot reveal" style="--i:3">
         <span>health<span class="dot">.</span>tech | Brazil 2027</span>
         <span class="sep"></span>
@@ -699,59 +726,126 @@
   </section>
 
   <!-- ===== 06 — WHY BRASÍLIA ===== -->
-  <section class="panel light" data-name="Why Brasília">
+  <section class="panel light" data-name="Two host cities">
     <div class="ghost">06</div>
     <div class="wrap">
       <div class="bra-head">
         <div>
           <span class="kicker reveal" style="--i:0"><span class="num">06</span><span class="line"></span>The host city</span>
-          <h2 class="reveal" style="--i:1">Brasília is the<br>Basel of Latin America<span class="dot">.</span></h2>
+          <h2 class="reveal" style="--i:1">Two cities.<br>Two strengths<span class="dot">.</span></h2>
         </div>
-        <p class="lead reveal" style="--i:2">You chose Basel for its concentration of regulators and industry. Brasília mirrors exactly that — in one city.</p>
+        <p class="lead reveal" style="--i:2">Brasília brings institutional weight. Florianópolis brings ecosystem density. Both carry active governmental support. The final selection is a joint decision.</p>
       </div>
 
-      <div class="bra-assets">
-        <div class="asset reveal" style="--i:3">
-          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9.5m14 11.5V9.5M12 3 4 7.5V9.5h16V7.5L12 3ZM9 13v4m6-4v4"/></svg></div>
-          <b>Regulatory capital</b>
-          <span>Headquarters of ANVISA, the Ministry of Health, CONITEC and CMED</span>
+      <!-- ===== BRASÍLIA ===== -->
+      <div style="margin-top:48px;">
+        <div class="reveal" style="--i:3;display:flex;align-items:baseline;gap:18px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(25,13,60,.12);">
+          <span style="font-family:var(--display);font-weight:800;font-size:1.8rem;color:var(--ink);">Brasília</span>
+          <span style="font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-bright);">Institutional anchor</span>
         </div>
-        <div class="asset reveal" style="--i:3">
-          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M7 21v-5m5 5V11m5 10V6"/></svg></div>
-          <b>Highest GDP per capita</b>
-          <span>The wealthiest market in Brazil — 2.4× the national average</span>
+        <p class="reveal" style="--i:3;font-size:.97rem;color:var(--ink-soft);line-height:1.55;margin-bottom:20px;max-width:80ch;">
+          Brazil's federal capital, home to the Ministry of Health, ANVISA, CONITEC, Fiocruz Brasília, the regulatory architecture of the country, and more than 130 foreign embassies. The natural choice if the inaugural edition is framed as a policy-anchored, diplomatic summit.
+        </p>
+
+        <div class="bra-assets">
+          <div class="asset reveal" style="--i:4">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9.5m14 11.5V9.5M12 3 4 7.5V9.5h16V7.5L12 3ZM9 13v4m6-4v4"/></svg></div>
+            <b>Regulatory capital</b>
+            <span>Headquarters of ANVISA, the Ministry of Health, CONITEC and CMED</span>
+          </div>
+          <div class="asset reveal" style="--i:4">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M7 21v-5m5 5V11m5 10V6"/></svg></div>
+            <b>Highest GDP per capita</b>
+            <span>The wealthiest market in Brazil — 2.4× the national average</span>
+          </div>
+          <div class="asset reveal" style="--i:4">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9.5 21v-4.5h5V21M9 11h.5m5 0h.5"/></svg></div>
+            <b>Ulysses convention centre</b>
+            <span>54,000&nbsp;m² · 5 auditoriums · steps from the city's hotel sector</span>
+          </div>
+          <div class="asset reveal" style="--i:5">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5 3 11l5.5 2.5L11 19l3-6 7.5-9.5ZM8.5 13.5 11 19"/></svg></div>
+            <b>3rd-busiest airport</b>
+            <span>~14.8M passengers · direct routes to Europe &amp; the Americas</span>
+          </div>
+          <div class="asset reveal" style="--i:5">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="19" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg></div>
+            <b>Pharma corridor</b>
+            <span>60&nbsp;km from Anápolis — Brazil's 2nd-largest pharmachemical hub</span>
+          </div>
+          <div class="asset reveal" style="--i:5">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 8.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8.5 1.8C20.5 15 12 20.5 12 20.5Z"/><path d="M12 7.5v5M9.5 10h5"/></svg></div>
+            <b>Highest physician density</b>
+            <span>More doctors per capita than any other Brazilian capital</span>
+          </div>
         </div>
-        <div class="asset reveal" style="--i:4">
-          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9.5 21v-4.5h5V21M9 11h.5m5 0h.5"/></svg></div>
-          <b>Ulysses convention centre</b>
-          <span>54,000&nbsp;m² · 5 auditoriums · steps from the city's hotel sector</span>
+
+        <div class="bra-photos reveal" style="--i:6">
+          <div class="photo">
+            <img src="https://res.cloudinary.com/dlzrfhwin/image/upload/v1779195446/ulysses_1_f6gh7w.png" alt="Ulysses Guimarães Convention Centre, Brasília">
+          </div>
+          <div class="photo">
+            <img src="https://res.cloudinary.com/dlzrfhwin/image/upload/v1779195447/ulysses_2_luhdvj.png" alt="Ulysses Guimarães Convention Centre, Brasília">
+          </div>
         </div>
-        <div class="asset reveal" style="--i:4">
-          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5 3 11l5.5 2.5L11 19l3-6 7.5-9.5ZM8.5 13.5 11 19"/></svg></div>
-          <b>3rd-busiest airport</b>
-          <span>~14.8M passengers · direct routes to Europe &amp; the Americas</span>
+        <p class="photo-caption reveal" style="--i:7"><b>Ulysses Guimarães Convention Centre</b> — in the heart of Brasília, minutes from the hotel sector, the government district and the airport.</p>
+      </div>
+
+      <!-- ===== FLORIANÓPOLIS ===== -->
+      <div style="margin-top:64px;">
+        <div class="reveal" style="--i:3;display:flex;align-items:baseline;gap:18px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(25,13,60,.12);">
+          <span style="font-family:var(--display);font-weight:800;font-size:1.8rem;color:var(--ink);">Florianópolis</span>
+          <span style="font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta-bright);">Innovation anchor</span>
         </div>
-        <div class="asset reveal" style="--i:5">
-          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="19" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg></div>
-          <b>Pharma corridor</b>
-          <span>60&nbsp;km from Anápolis — Brazil's 2nd-largest pharmachemical hub</span>
-        </div>
-        <div class="asset reveal" style="--i:5">
-          <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15 3.5 8.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8.5 1.8C20.5 15 12 20.5 12 20.5Z"/><path d="M12 7.5v5M9.5 10h5"/></svg></div>
-          <b>Highest physician density</b>
-          <span>More doctors per capita than any other Brazilian capital</span>
+        <p class="reveal" style="--i:3;font-size:.97rem;color:var(--ink-soft);line-height:1.55;margin-bottom:20px;max-width:80ch;">
+          Brazil's officially designated National Capital of Startups (Federal Law 14.955/2024). Florianópolis is to Latin America what Basel is to Europe — a city built around innovation, not politics. The natural choice if the inaugural edition is framed as ecosystem-led, founder-driven, and destination-anchored.
+        </p>
+
+        <div class="bra-assets">
+          <div class="asset reveal" style="--i:4">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+            <b>National Capital of Startups</b>
+            <span>By federal law (14.955/2024) — 6,433 tech companies, R$ 12.8B sector revenue</span>
+          </div>
+          <div class="asset reveal" style="--i:4">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11V8l7-4 7 4v3M6 21V11m12 10V11M9 21v-6h6v6"/></svg></div>
+            <b>ACATE Vertical Saúde</b>
+            <span>1,800+ tech companies, 80+ healthtechs in the dedicated healthcare cluster</span>
+          </div>
+          <div class="asset reveal" style="--i:4">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+            <b>Sapiens Parque</b>
+            <span>128 institutions on a single innovation campus — CIEnP, JBS Biotech, ACATE HQ</span>
+          </div>
+          <div class="asset reveal" style="--i:5">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5 3 11l5.5 2.5L11 19l3-6 7.5-9.5ZM8.5 13.5 11 19"/></svg></div>
+            <b>3rd-busiest int'l airport</b>
+            <span>926k international passengers · direct flights to Lisbon, Panama, 6 LatAm capitals</span>
+          </div>
+          <div class="asset reveal" style="--i:5">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2c2.5 3 4 6.5 4 10s-1.5 7-4 10c-2.5-3-4-6.5-4-10s1.5-7 4-10Z"/></svg></div>
+            <b>Mercosur regional hub</b>
+            <span>2–3 hours from Buenos Aires, Montevideo, Asunción, Santiago, Lima</span>
+          </div>
+          <div class="asset reveal" style="--i:5">
+            <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 13v4m6-4v4"/></svg></div>
+            <b>Premium venue options</b>
+            <span>CentroSul (16,560 m²) · Costão do Santinho Resort (9,000 m² + 695 units)</span>
+          </div>
         </div>
       </div>
 
-      <div class="bra-photos reveal" style="--i:6">
-        <div class="photo">
-          <img src="https://res.cloudinary.com/dlzrfhwin/image/upload/v1779195446/ulysses_1_f6gh7w.png" alt="Ulysses Guimarães Convention Centre, Brasília">
+      <!-- ===== Governmental support, dual ===== -->
+      <div class="gov-banner reveal" style="--i:8;margin-top:48px;">
+        <div class="gov-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 7.5 22 12 19l4.5 3L15 14.5"/></svg>
         </div>
-        <div class="photo">
-          <img src="https://res.cloudinary.com/dlzrfhwin/image/upload/v1779195447/ulysses_2_luhdvj.png" alt="Ulysses Guimarães Convention Centre, Brasília">
+        <div>
+          <span class="gov-tag">Institutional support — both tracks</span>
+          <h3>Two governments. Both engaged.</h3>
+          <p>Science Play has direct access to both the <strong>Government of the Federal District</strong> (Brasília) and the <strong>Government of the State of Santa Catarina</strong> (Florianópolis). Letters of institutional interest are being formalized on both sides. The host city decision is therefore a joint decision between the matrix and Science Play — not a constraint dictated by availability of governmental backing.</p>
         </div>
       </div>
-      <p class="photo-caption reveal" style="--i:7"><b>Ulysses Guimarães Convention Centre</b> — in the heart of Brasília, minutes from the hotel sector, the government district and the airport.</p>
     </div>
   </section>
 
@@ -821,7 +915,7 @@
           <ul>
             <li>100% of the operating capital</li>
             <li>Full local execution &amp; production</li>
-            <li>Regulatory &amp; market access in Brazil</li>
+            <li>Regulatory, market &amp; government access in Brazil</li>
             <li>Local sponsor development</li>
           </ul>
         </div>
@@ -840,7 +934,7 @@
     <div class="ghost" style="color:#F3EBDB;">09</div>
     <div class="wrap">
       <span class="kicker reveal" style="--i:0"><span class="num">09</span><span class="line"></span>The path</span>
-      <h2 class="reveal" style="--i:1">Announced in Basel.<br>Delivered in Brasília<span class="dot">.</span></h2>
+      <h2 class="reveal" style="--i:1">Announced in Basel.<br>Delivered in Brazil<span class="dot">.</span></h2>
 
       <div class="tl">
         <div class="tl-node reveal" style="--i:2">
@@ -858,7 +952,7 @@
         <div class="tl-node live reveal" style="--i:4">
           <div class="dotmk"><i></i></div>
           <div class="when">Q4 2027</div>
-          <h3>Edition One · Brasília</h3>
+          <h3>Edition One · Brazil</h3>
           <p>The first Latin American edition goes live.</p>
           <div class="metrics">
             <span>3,500–5,000 attendees</span>
